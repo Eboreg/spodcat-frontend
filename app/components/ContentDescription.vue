@@ -45,9 +45,13 @@ const show = computed(() => !!props.content || podcast?.value?.enable_comments);
     font-weight: bold;
   }
 
-  :deep(p) {
+  :deep(p), :deep(ul), :deep(ol) {
     font-size: var(--spod-font-size-article);
-    margin: 0.75em 0;
+    margin: var(--spod-length-quarter-to) 0;
+  }
+
+  :deep(li) {
+    margin: var(--spod-length-quarter) 0;
   }
 
   :deep(img) {
