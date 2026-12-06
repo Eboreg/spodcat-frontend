@@ -42,7 +42,7 @@ defineOptions({ inheritAttrs: false });
   background-image: v-bind("backgroundImages.default");
 
   &.bg-accented-on-active:not(.disabled) {
-    &:active, &:hover, &:focus {
+    &:active, &:hover {
       background-image: v-bind("backgroundImages.accented");
     }
   }

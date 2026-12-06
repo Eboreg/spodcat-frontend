@@ -82,7 +82,7 @@ $color-names: ("primary" "secondary" "tertiary" "error" "info" "success" "gray" 
           }
 
           &.#{$prefix}-accented-on-active:not(.disabled) {
-            &:hover, &:active, &:focus {
+            &:hover, &:active {
               #{$property}: var(--spod-#{$color-name}-accented-2);
             }
           }
@@ -96,14 +96,14 @@ $color-names: ("primary" "secondary" "tertiary" "error" "info" "success" "gray" 
           }
 
           &.#{$prefix}-accented-on-active:not(.disabled) {
-            &:hover, &:active, &:focus {
+            &:hover, &:active {
               #{$property}: var(--spod-#{$color-name});
             }
           }
         }
 
         &.#{$prefix}-accented-on-active:not(.disabled, .#{$prefix}-accented, .#{$prefix}-muted) {
-          &:hover, &:active, &:focus {
+          &:hover, &:active {
             #{$property}: var(--spod-#{$color-name}-accented);
           }
         }
