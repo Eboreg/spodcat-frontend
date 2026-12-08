@@ -1,160 +1,54 @@
-/**
- * Debugging:
- *   https://eslint.org/docs/latest/use/configure/debug
- *  ----------------------------------------------------
- *
- *   Print a file's calculated configuration
- *
- *     npx eslint --print-config path/to/file.js
- *
- *   Inspecting the config
- *
- *     npx eslint --inspect-config
- *
- */
-import globals from "globals";
-import js from "@eslint/js";
+import antfu from "@antfu/eslint-config";
+import withNuxt from "./.nuxt/eslint.config.mjs";
 
-import ts from "typescript-eslint";
-
-import ember from "eslint-plugin-ember/recommended";
-
-import prettier from "eslint-plugin-prettier/recommended";
-import qunit from "eslint-plugin-qunit";
-import n from "eslint-plugin-n";
-
-import babelParser from "@babel/eslint-parser";
-
-const parserOptions = {
-    esm: {
-        js: {
-            ecmaFeatures: { modules: true },
-            ecmaVersion: "latest",
-            requireConfigFile: false,
-            babelOptions: {
-                plugins: [["@babel/plugin-proposal-decorators", { decoratorsBeforeExport: true }]],
-            },
-        },
-        ts: {
-            projectService: true,
-            tsconfigRootDir: import.meta.dirname,
-        },
+export default withNuxt(
+  antfu({
+    stylistic: {
+      braceStyle: "1tbs",
+      indent: 2,
+      quotes: "double",
+      semi: true,
     },
-};
-
-export default ts.config(
-    js.configs.recommended,
-    ember.configs.base,
-    ember.configs.gjs,
-    ember.configs.gts,
-    prettier,
-    /**
-     * Ignores must be in their own object
-     * https://eslint.org/docs/latest/use/configure/ignore
-     */
-    {
-        ignores: [
-            "dist/",
-            "node_modules/",
-            "coverage/",
-            "!**/.*",
-            "/blueprints/*/files/",
-            "/.node_modules.ember-try/",
-            "/.ember-cli",
-            "tmp",
-        ],
+    typescript: true,
+    vue: true,
+    perfectionist: true,
+  }, {
+    rules: {
+      "antfu/curly": "warn",
+      "antfu/if-newline": "off",
+      "import/consistent-type-specifier-style": "warn",
+      "no-console": ["warn", { allow: ["warn", "error"] }],
+      "perfectionist/sort-imports": "warn",
+      "perfectionist/sort-named-imports": "warn",
+      "pnpm/yaml-enforce-settings": "off",
+      "style/arrow-parens": "off",
+      "style/brace-style": "warn",
+      "style/max-len": ["warn", { code: 120, comments: 80 }],
+      "style/member-delimiter-style": "off",
+      "style/no-trailing-spaces": "warn",
+      "style/operator-linebreak": "warn",
+      "style/quote-props": ["warn", "as-needed"],
+      "style/quotes": "warn",
+      "style/semi": "warn",
+      "ts/consistent-type-definitions": "off",
+      "ts/no-use-before-define": ["error", { variables: false, functions: false, classes: false }],
+      "unused-imports/no-unused-vars": "warn",
+      "vue/define-macros-order": "off",
+      "vue/singleline-html-element-content-newline": "off",
     },
-    /**
-     * https://eslint.org/docs/latest/use/configure/configuration-files#configuring-linter-options
-     */
-    {
-        linterOptions: {
-            reportUnusedDisableDirectives: "error",
-        },
+  }),
+  {
+    files: ["**/*.js", "**/*.mjs", "**/*.cjs"],
+    name: "javascript-overrides",
+    rules: {
+      "no-unused-vars": "warn",
     },
-    {
-        rules: {
-            "@typescript-eslint/no-explicit-any": "off",
-        },
+  },
+  {
+    files: ["**/*.json"],
+    name: "json-overrides",
+    rules: {
+      "style/max-len": "off",
     },
-    {
-        files: ["**/*.js"],
-        languageOptions: {
-            parser: babelParser,
-        },
-    },
-    {
-        files: ["**/*.{js,gjs}"],
-        languageOptions: {
-            parserOptions: parserOptions.esm.js,
-            globals: {
-                ...globals.browser,
-            },
-        },
-    },
-    {
-        files: ["**/*.{ts,gts}"],
-        languageOptions: {
-            parser: ember.parser,
-            parserOptions: parserOptions.esm.ts,
-        },
-        extends: [...ts.configs.recommendedTypeChecked, ember.configs.gts],
-        rules: {
-            "@typescript-eslint/no-explicit-any": "off",
-            "@typescript-eslint/no-unsafe-argument": "off",
-            "@typescript-eslint/no-unsafe-member-access": "off",
-            "@typescript-eslint/ban-ts-comment": "off",
-            "ember/no-controller-access-in-routes": "off",
-        },
-    },
-    {
-        files: ["tests/**/*-test.{js,gjs,ts,gts}"],
-        plugins: {
-            qunit,
-        },
-    },
-    /**
-     * CJS node files
-     */
-    {
-        files: [
-            "**/*.cjs",
-            "config/**/*.js",
-            "testem.js",
-            "testem*.js",
-            ".prettierrc.js",
-            ".stylelintrc.js",
-            ".template-lintrc.js",
-            "ember-cli-build.js",
-        ],
-        plugins: {
-            n,
-        },
-
-        languageOptions: {
-            sourceType: "script",
-            ecmaVersion: "latest",
-            globals: {
-                ...globals.node,
-            },
-        },
-    },
-    /**
-     * ESM node files
-     */
-    {
-        files: ["**/*.mjs"],
-        plugins: {
-            n,
-        },
-
-        languageOptions: {
-            sourceType: "module",
-            ecmaVersion: "latest",
-            parserOptions: parserOptions.esm.js,
-            globals: {
-                ...globals.node,
-            },
-        },
-    },
+  },
 );

@@ -1,16 +1,1 @@
-# unconventional js
-/blueprints/*/files/
-
-# compiled output
-/dist/
-
-# misc
-/coverage/
-!.*
-.*/
-/tmp/
-
-# ember-try
-/.node_modules.ember-try/
-
-/.ember-cli
+pnpm-lock.yaml

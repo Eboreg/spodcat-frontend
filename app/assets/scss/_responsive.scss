@@ -1,0 +1,75 @@
+@use "sass:map";
+@use "variables" as *;
+@use "functions" as *;
+
+$dimens: (
+  "t": (
+    "top",
+  ),
+  "r": (
+    "right",
+  ),
+  "l": (
+    "left",
+  ),
+  "b": (
+    "bottom",
+  ),
+  "x": (
+    "left",
+    "right",
+  ),
+  "y": (
+    "top",
+    "bottom",
+  ),
+);
+
+@mixin maxsize($size) {
+  @if $size == "" {
+    @content;
+  } @else {
+    @media screen and (max-width: map.get($max-sizes, $size)) {
+      @content;
+    }
+  }
+}
+
+@mixin minsize($size) {
+  @if $size == "" {
+    @content;
+  } @else {
+    @media screen and (min-width: map.get($min-sizes, $size)) {
+      @content;
+    }
+  }
+}
+
+@mixin sized-property($prop-key, $property) {
+  // "", "xs", "sm", etc:
+  @each $size in add-empty(map.keys($min-sizes)) {
+    @include minsize(#{$size}) {
+      // (xs, 0.25rem), (sm, 0.5rem), etc:
+      @each $lname, $length in $lengths {
+        .#{$prop-key}-#{format-prefix($size)}#{$lname} {
+          #{$property}: #{$length} !important;
+        }
+        @content ($size, $lname, $length);
+      }
+    }
+  }
+}
+
+@mixin sized-property-multidim($prop-key, $property) {
+  @include sized-property($prop-key, $property) using ($size, $lname, $length) {
+    // (t, (top)), (x, (left, right)), etc:
+    @each $abbr, $dlist in $dimens {
+      // e.g. .mt-xs-quarter:
+      .#{$prop-key}#{$abbr}-#{format-prefix($size)}#{$lname} {
+        @each $dimen in $dlist {
+          #{$property}-#{$dimen}: #{$length} !important;
+        }
+      }
+    }
+  }
+}
