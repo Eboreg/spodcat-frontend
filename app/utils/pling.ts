@@ -8,7 +8,11 @@ export default function (path: string) {
   if (import.meta.client) {
     callOnce(
       () => {
-        navigator.sendBeacon(makeBackendUrl(path));
+        const url = makeBackendUrl(path);
+
+        if (!navigator.sendBeacon(url)) {
+          $fetch(url, { method: "POST" });
+        }
       },
       { mode: "navigation" },
     );
