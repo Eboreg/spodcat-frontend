@@ -1,4 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import pkg from "./package.json";
+
 export default defineNuxtConfig({
   modules: ["@nuxtjs/i18n", "@pinia/nuxt", "@pinia/colada-nuxt", "@nuxt/icon", "@vueuse/nuxt", "@nuxt/eslint"],
   components: {
@@ -18,6 +20,7 @@ export default defineNuxtConfig({
       frontendHost: "https://podd.huseli.us",
       siteName: "podd.huseli.us",
       darkMode: true,
+      appVersion: pkg.version,
     },
   },
   compatibilityDate: "2025-07-15",
