@@ -1,0 +1,6 @@
+#!/bin/sh
+
+git pull
+pnpm sync
+pnpm build
+pm2 restart Spodcat
